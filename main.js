@@ -2,7 +2,6 @@
 
 function init() {
     loadData();
-    renderTimeline();
     renderHeatmap();
     renderStats();
     renderSettings();

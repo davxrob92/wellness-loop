@@ -98,13 +98,15 @@ const StretchGuide = {
 
         this.timerInterval = setInterval(() => {
             this.timerValue--;
-            document.getElementById('guide-stretch-timer').textContent = this.timerValue;
 
             if (this.prepPhase && this.timerValue <= 0) {
                 // Transition from prep to stretch phase
                 this.prepPhase = false;
                 const stretch = STRETCHES[this.index];
                 this.timerValue = stretch.duration;
+
+                // Update display with new stretch timer
+                document.getElementById('guide-stretch-timer').textContent = this.timerValue;
 
                 // Update phase indicator
                 if (phaseEl) {
@@ -126,6 +128,9 @@ const StretchGuide = {
                 Audio.playCelebration();
                 Toast.show('✅ Stretch Complete!', 'Great job!', 'success');
                 setTimeout(() => this.next(), 1000);
+            } else {
+                // Normal countdown - update display
+                document.getElementById('guide-stretch-timer').textContent = this.timerValue;
             }
         }, 1000);
     },

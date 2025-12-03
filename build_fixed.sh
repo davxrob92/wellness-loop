@@ -26,6 +26,10 @@ JS_FILE=$(mktemp)
 
 # Concatenate JS files
 {
+    echo "/* === config-data.js === */"
+    cat config-data.js
+    echo ""
+    echo ""
     echo "/* === state.js === */"
     cat state.js
     echo ""
