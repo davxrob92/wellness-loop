@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Loop | Health Reminder Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2364d2a3'/%3E%3Cstop offset='100%25' stop-color='%237eb8da'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='%230f1419'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%23f5a862' stroke-width='3' opacity='0.6'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%2364d2a3'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+/* CSS_PLACEHOLDER */
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-glow" aria-hidden="true">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- Main App -->
+    <main class="app-container" role="main">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🌿</div>
+                <span class="logo-text">Wellness Loop</span>
+            </div>
+            
+            <!-- Profile Selector -->
+            <nav class="profile-selector" role="tablist" aria-label="Work mode profiles">
+                <button class="profile-btn active" role="tab" aria-selected="true" data-profile="focus" onclick="Profiles.select('focus')">Focus</button>
+                <button class="profile-btn" role="tab" aria-selected="false" data-profile="light" onclick="Profiles.select('light')">Light</button>
+                <button class="profile-btn" role="tab" aria-selected="false" data-profile="custom" onclick="Profiles.select('custom')">Custom</button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-icon" id="btn-stretch" title="Stretch Guide" aria-label="Open stretch guide">🤸</button>
+                <button class="btn-icon" id="btn-breathing" title="Breathing Exercise" aria-label="Open breathing exercise">🫁</button>
+                <button class="btn-icon" id="btn-settings" title="Settings" aria-label="Open settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Timer Card -->
+            <section class="card timer-card" id="timer-card" aria-labelledby="timer-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="timer-title">Wellness Timer</h2>
+                    <span class="card-badge" id="timer-badge" role="status">Active</span>
+                </div>
+
+                <div class="timer-layout">
+                    <!-- Timer Ring -->
+                    <div>
+                        <div class="status-indicator">
+                            <div class="status-dot" id="status-dot" aria-hidden="true"></div>
+                            <span class="status-text" id="status-text" role="status">Running</span>
+                        </div>
+                        <div class="timer-ring-container" role="timer" aria-label="Break timer">
+                            <svg class="timer-svg" viewBox="0 0 260 260" aria-hidden="true">
+                                <circle class="ring-track ring-outer-track" cx="130" cy="130" r="110" />
+                                <circle class="ring-progress ring-outer" id="ring-outer" cx="130" cy="130" r="110" stroke-dasharray="691 691" />
+                                <circle class="ring-track ring-inner-track" cx="130" cy="130" r="95" />
+                                <circle class="ring-progress ring-inner" id="ring-inner" cx="130" cy="130" r="95" stroke-dasharray="597 597" />
+                            </svg>
+                            <div class="timer-center">
+                                <div class="timer-main" id="timer-main" aria-live="polite">60:00</div>
+                                <div class="timer-divider" aria-hidden="true"></div>
+                                <div class="timer-sub" id="timer-sub">
+                                    <span>Visual</span>
+                                    <span class="timer-sub-value" id="timer-sub-value">20:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timer-controls">
+                            <div class="btn-row">
+                                <button class="btn btn-secondary" id="btn-pause" aria-label="Pause timer">⏸ Pause</button>
+                                <button class="btn btn-primary" id="btn-restart" aria-label="Restart cycle">↻ Restart</button>
+                            </div>
+                            <div class="btn-row" id="snooze-row" style="display: none;">
+                                <button class="btn btn-snooze" id="btn-snooze" aria-label="Snooze for 5 minutes">💤 Snooze 5 min</button>
+                                <button class="btn btn-secondary" id="btn-log-manual" aria-label="Log break manually">📝 Log Break</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="timer-divider-vertical" aria-hidden="true"></div>
+
+                    <!-- Checklist -->
+                    <div>
+                        <h3 class="card-title" style="margin-bottom: 14px;">Break Checklist</h3>
+                        <div class="checklist" id="checklist" role="group" aria-label="Break activities">
+                            <div class="check-item" data-key="eyes" onclick="Wellness.toggleCheck('eyes')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('eyes')">
+                                <div class="check-circle" aria-hidden="true">👁️</div>
+                                <div class="check-content">
+                                    <div class="check-label">Visual Reset</div>
+                                    <div class="check-desc">Look 20ft away for 20 seconds</div>
+                                </div>
+                            </div>
+                            <div class="check-item" data-key="posture" onclick="Wellness.toggleCheck('posture')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('posture')">
+                                <div class="check-circle" aria-hidden="true">🧘</div>
+                                <div class="check-content">
+                                    <div class="check-label">Posture Check</div>
+                                    <div class="check-desc">Stand, stretch, adjust seating</div>
+                                </div>
+                            </div>
+                            <div class="check-item" data-key="hydration" onclick="Wellness.toggleCheck('hydration')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('hydration')">
+                                <div class="check-circle" aria-hidden="true">💧</div>
+                                <div class="check-content">
+                                    <div class="check-label">Hydration</div>
+                                    <div class="check-desc">Drink some water</div>
+                                </div>
+                            </div>
+                            <div class="check-item" data-key="mental" onclick="Wellness.toggleCheck('mental')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('mental')">
+                                <div class="check-circle" aria-hidden="true">🧠</div>
+                                <div class="check-content">
+                                    <div class="check-label">Mental Break</div>
+                                    <div class="check-desc">Deep breaths, clear your mind</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-row">
+                            <span class="completion-text" id="completion-text">0/4 complete</span>
+                            <button class="btn btn-secondary" onclick="Stretches.next()">Next Stretch →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Card -->
+            <section class="card" aria-labelledby="stats-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="stats-title">Your Progress</h2>
+                    <span class="card-badge">Stats</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-today">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value highlight" id="stat-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-week">0</div>
+                        <div class="stat-label">This Week</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">All Time</div>
+                    </div>
+                </div>
+                <div class="weekly-heatmap">
+                    <div class="heatmap-title">Last 4 Weeks</div>
+                    <div class="heatmap-grid" id="heatmap-grid"></div>
+                    <div class="heatmap-labels">
+                        <span class="heatmap-label">S</span>
+                        <span class="heatmap-label">M</span>
+                        <span class="heatmap-label">T</span>
+                        <span class="heatmap-label">W</span>
+                        <span class="heatmap-label">T</span>
+                        <span class="heatmap-label">F</span>
+                        <span class="heatmap-label">S</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hydration Card -->
+            <section class="card hydration-card" aria-labelledby="hydration-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="hydration-title">Hydration</h2>
+                    <span class="card-badge" id="hydration-badge">0/8</span>
+                </div>
+                <div class="hydration-display">
+                    <div class="water-glasses" role="group" aria-label="Water intake tracker">
+                        <div class="water-glass" data-glass="1" onclick="Hydration.toggle(1)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 1"></div>
+                        <div class="water-glass" data-glass="2" onclick="Hydration.toggle(2)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 2"></div>
+                        <div class="water-glass" data-glass="3" onclick="Hydration.toggle(3)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 3"></div>
+                        <div class="water-glass" data-glass="4" onclick="Hydration.toggle(4)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 4"></div>
+                        <div class="water-glass" data-glass="5" onclick="Hydration.toggle(5)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 5"></div>
+                        <div class="water-glass" data-glass="6" onclick="Hydration.toggle(6)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 6"></div>
+                        <div class="water-glass" data-glass="7" onclick="Hydration.toggle(7)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 7"></div>
+                        <div class="water-glass" data-glass="8" onclick="Hydration.toggle(8)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 8"></div>
+                    </div>
+                    <div class="hydration-count" id="hydration-count">0</div>
+                    <div class="hydration-goal">glasses today</div>
+                    <div class="hydration-timer" id="hydration-timer">Next reminder in 45:00</div>
+                </div>
+            </section>
+
+            <!-- Stretch Card -->
+            <section class="card stretch-card" aria-labelledby="stretch-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="stretch-title">Suggested Stretch</h2>
+                    <span class="card-badge" id="stretch-badge">Neck Roll</span>
+                </div>
+                <div class="stretch-display">
+                    <div class="stretch-illustration" id="stretch-icon">🧘</div>
+                    <div class="stretch-name" id="stretch-name">Neck Roll</div>
+                    <div class="stretch-instruction" id="stretch-instruction">Slowly roll your head in a circle, 5 times each direction. Keep shoulders relaxed.</div>
+                    <div class="stretch-duration" id="stretch-duration">30 seconds</div>
+                    <button class="btn btn-primary" onclick="StretchGuide.open()">Open Stretch Guide</button>
+                </div>
+            </section>
+
+            <!-- Motivation Card -->
+            <section class="card" aria-labelledby="motivation-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="motivation-title">Daily Motivation</h2>
+                    <span class="card-badge">Inspire</span>
+                </div>
+                <div class="motivation">
+                    <div class="motivation-text" id="motivation-text">"Your body is your most precious tool."</div>
+                    <div class="motivation-author" id="motivation-author">— Your Wellness Loop</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Settings Overlay -->
+    <div class="settings-overlay" id="settings-overlay" role="dialog" aria-labelledby="settings-dialog-title" aria-modal="true">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 class="settings-title" id="settings-dialog-title">Settings</h2>
+                <button class="settings-close" onclick="Settings.close()" aria-label="Close settings">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Timer Intervals</h3>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Main Break Cycle</div>
+                        <div class="setting-desc">Time between wellness breaks</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('mainCycle', -5)" aria-label="Decrease main cycle">−</button>
+                            <span class="number-value" id="setting-main-cycle">60</span>
+                            <button class="number-btn" onclick="Settings.adjust('mainCycle', 5)" aria-label="Increase main cycle">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Visual Break (20-20-20)</div>
+                        <div class="setting-desc">Look away from screen reminder</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('visualCycle', -5)" aria-label="Decrease visual cycle">−</button>
+                            <span class="number-value" id="setting-visual-cycle">20</span>
+                            <button class="number-btn" onclick="Settings.adjust('visualCycle', 5)" aria-label="Increase visual cycle">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Hydration Reminder</div>
+                        <div class="setting-desc">Interval for water reminders</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('hydrationCycle', -5)" aria-label="Decrease hydration cycle">−</button>
+                            <span class="number-value" id="setting-hydration-cycle">45</span>
+                            <button class="number-btn" onclick="Settings.adjust('hydrationCycle', 5)" aria-label="Increase hydration cycle">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Daily Water Goal</div>
+                        <div class="setting-desc">Number of glasses per day</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('waterGoal', -1)" aria-label="Decrease water goal">−</button>
+                            <span class="number-value" id="setting-water-goal">8</span>
+                            <button class="number-btn" onclick="Settings.adjust('waterGoal', 1)" aria-label="Increase water goal">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Stretch Prep Time</div>
+                        <div class="setting-desc">Buffer time to get into position (seconds)</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('stretchPrepTime', -1)" aria-label="Decrease prep time">−</button>
+                            <span class="number-value" id="setting-stretch-prep-time">5</span>
+                            <button class="number-btn" onclick="Settings.adjust('stretchPrepTime', 1)" aria-label="Increase prep time">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Notifications</h3>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Sound Effects</div>
+                        <div class="setting-desc">Play audio on alerts</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle" id="toggle-sound" onclick="Settings.toggle('sound')" tabindex="0" role="switch" aria-checked="true" aria-label="Toggle sound effects">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Browser Notifications</div>
+                        <div class="setting-desc">Show system notifications</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle" id="toggle-notifications" onclick="Settings.toggle('notifications')" tabindex="0" role="switch" aria-checked="true" aria-label="Toggle browser notifications">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Hydration Reminders</div>
+                        <div class="setting-desc">Periodic water reminders</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle active" id="toggle-hydration" onclick="Settings.toggle('hydrationReminders')" tabindex="0" role="switch" aria-checked="true" aria-label="Toggle hydration reminders">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Data Management</h3>
+                <div class="data-actions">
+                    <button class="btn btn-secondary" onclick="Data.export()">📦 Export</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('import-input').click()">📥 Import</button>
+                    <button class="btn btn-secondary" onclick="Data.reset()">🗑️ Reset</button>
+                </div>
+                <input type="file" id="import-input" class="hidden-input" accept=".json" onchange="Data.import(this)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Breathing Exercise Overlay -->
+    <div class="settings-overlay" id="breathing-overlay" role="dialog" aria-labelledby="breathing-dialog-title" aria-modal="true">
+        <div class="settings-panel breathing-card">
+            <div class="settings-header">
+                <h2 class="settings-title" id="breathing-dialog-title">Breathing Exercise</h2>
+                <button class="settings-close" onclick="Breathing.close()" aria-label="Close breathing exercise">✕</button>
+            </div>
+
+            <div class="breathing-pattern-selector" role="radiogroup" aria-label="Breathing pattern selection">
+                <button class="breathing-pattern-btn active" data-pattern="relaxed" onclick="Breathing.setPattern('relaxed')" role="radio" aria-checked="true">4-4-4</button>
+                <button class="breathing-pattern-btn" data-pattern="calming" onclick="Breathing.setPattern('calming')" role="radio" aria-checked="false">4-7-8</button>
+                <button class="breathing-pattern-btn" data-pattern="box" onclick="Breathing.setPattern('box')" role="radio" aria-checked="false">Box</button>
+            </div>
+
+            <div class="breathing-instruction" id="breathing-instruction">
+                Click start to begin a calming breathing exercise
+            </div>
+            <div class="breathing-counter" id="breathing-counter" aria-live="polite" style="display: none;">4</div>
+            <div class="breathing-circle" id="breathing-circle" aria-live="polite">
+                Ready
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="btn-breathing-toggle" onclick="Breathing.toggle()">Start</button>
+                <button class="btn btn-secondary" onclick="Breathing.close()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stretch Guide Overlay -->
+    <div class="settings-overlay" id="stretch-overlay" role="dialog" aria-labelledby="stretch-dialog-title" aria-modal="true">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 class="settings-title" id="stretch-dialog-title">Stretch Guide</h2>
+                <button class="settings-close" onclick="StretchGuide.close()" aria-label="Close stretch guide">✕</button>
+            </div>
+
+            <div class="stretch-display">
+                <div class="stretch-illustration" id="guide-stretch-icon">🧘</div>
+                <div class="stretch-name" id="guide-stretch-name">Neck Roll</div>
+                <div class="stretch-instruction" id="guide-stretch-instruction">Slowly roll your head in a circle, 5 times each direction. Keep shoulders relaxed.</div>
+                <div class="stretch-phase-indicator" id="stretch-phase-indicator"></div>
+                <div class="stretch-duration" id="guide-stretch-timer">30</div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="StretchGuide.prev()">← Previous</button>
+                <button class="btn btn-primary" id="btn-stretch-timer" onclick="StretchGuide.toggleTimer()">Start Timer</button>
+                <button class="btn btn-secondary" onclick="StretchGuide.next()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" role="log" aria-live="polite"></div>
+
+    <script>
+/* JS_PLACEHOLDER */
+    </script>
+</body>
+</html>

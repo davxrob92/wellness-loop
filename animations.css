@@ -1,0 +1,40 @@
+/* Keyframe Animations */
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -30px) scale(1.05); }
+    50% { transform: translate(-20px, 20px) scale(0.95); }
+    75% { transform: translate(20px, 10px) scale(1.02); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+@keyframes pulse-alert {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes alert-pulse {
+    0%, 100% { box-shadow: var(--shadow-card); }
+    50% { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 40px var(--accent-warm-glow); }
+}
+
+@keyframes celebrate {
+    0% { box-shadow: var(--shadow-card); }
+    50% { box-shadow: 0 0 60px var(--accent-primary-glow); border-color: var(--accent-primary); }
+    100% { box-shadow: var(--shadow-card); }
+}

@@ -1,0 +1,45 @@
+/* Design System Variables */
+:root {
+    --bg-deep: #0f1419;
+    --bg-card: #1a2027;
+    --bg-elevated: #242d38;
+    --bg-hover: #2d3845;
+    
+    --accent-primary: #64d2a3;
+    --accent-primary-dim: rgba(100, 210, 163, 0.15);
+    --accent-primary-glow: rgba(100, 210, 163, 0.4);
+    
+    --accent-warm: #f5a862;
+    --accent-warm-dim: rgba(245, 168, 98, 0.15);
+    --accent-warm-glow: rgba(245, 168, 98, 0.4);
+    
+    --accent-calm: #7eb8da;
+    --accent-calm-dim: rgba(126, 184, 218, 0.15);
+    --accent-calm-glow: rgba(126, 184, 218, 0.4);
+    
+    --accent-soft: #c9a0dc;
+    --accent-soft-dim: rgba(201, 160, 220, 0.15);
+    
+    --accent-hydration: #5bb5f0;
+    --accent-hydration-dim: rgba(91, 181, 240, 0.15);
+    --accent-hydration-glow: rgba(91, 181, 240, 0.4);
+    
+    --text-primary: #f0f4f8;
+    --text-secondary: #9aa5b1;
+    --text-tertiary: #616e7c;
+    
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 40px var(--accent-primary-glow);
+    
+    --transition-fast: 0.15s ease;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
