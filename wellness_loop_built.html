@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wellness Loop | Health Reminder Dashboard</* === variables.css === */
+    <title>Wellness Loop | Health Reminder Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2364d2a3'/%3E%3Cstop offset='100%25' stop-color='%237eb8da'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='%230f1419'/%3E%3Ccircle cx='50' cy='50' r='35' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%23f5a862' stroke-width='3' opacity='0.6'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%2364d2a3'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+/* === variables.css === */
 /* Design System Variables */
 :root {
     --bg-deep: #0f1419;
@@ -49,6 +53,7 @@
     --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 
 /* === base.css === */
 /* Base Styles */
@@ -439,6 +444,7 @@ body {
     height: 180px;
     background: linear-gradient(to bottom, transparent, var(--border-subtle), transparent);
 }
+
 
 /* === components.css === */
 /* Timer Card */
@@ -1355,6 +1361,7 @@ body {
     animation: celebrate 1s ease-out;
 }
 
+
 /* === animations.css === */
 /* Keyframe Animations */
 
@@ -1395,4 +1402,1554 @@ body {
     0% { box-shadow: var(--shadow-card); }
     50% { box-shadow: 0 0 60px var(--accent-primary-glow); border-color: var(--accent-primary); }
     100% { box-shadow: var(--shadow-card); }
-}html>
+}
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-glow" aria-hidden="true">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- Main App -->
+    <main class="app-container" role="main">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🌿</div>
+                <span class="logo-text">Wellness Loop</span>
+            </div>
+            
+            <!-- Profile Selector -->
+            <nav class="profile-selector" role="tablist" aria-label="Work mode profiles">
+                <button class="profile-btn active" role="tab" aria-selected="true" data-profile="focus" onclick="Profiles.select('focus')">Focus</button>
+                <button class="profile-btn" role="tab" aria-selected="false" data-profile="light" onclick="Profiles.select('light')">Light</button>
+                <button class="profile-btn" role="tab" aria-selected="false" data-profile="custom" onclick="Profiles.select('custom')">Custom</button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-icon" id="btn-stretch" title="Stretch Guide" aria-label="Open stretch guide">🤸</button>
+                <button class="btn-icon" id="btn-breathing" title="Breathing Exercise" aria-label="Open breathing exercise">🫁</button>
+                <button class="btn-icon" id="btn-settings" title="Settings" aria-label="Open settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Timer Card -->
+            <section class="card timer-card" id="timer-card" aria-labelledby="timer-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="timer-title">Wellness Timer</h2>
+                    <span class="card-badge" id="timer-badge" role="status">Active</span>
+                </div>
+
+                <div class="timer-layout">
+                    <!-- Timer Ring -->
+                    <div>
+                        <div class="status-indicator">
+                            <div class="status-dot" id="status-dot" aria-hidden="true"></div>
+                            <span class="status-text" id="status-text" role="status">Running</span>
+                        </div>
+                        <div class="timer-ring-container" role="timer" aria-label="Break timer">
+                            <svg class="timer-svg" viewBox="0 0 260 260" aria-hidden="true">
+                                <circle class="ring-track ring-outer-track" cx="130" cy="130" r="110" />
+                                <circle class="ring-progress ring-outer" id="ring-outer" cx="130" cy="130" r="110" stroke-dasharray="691 691" />
+                                <circle class="ring-track ring-inner-track" cx="130" cy="130" r="95" />
+                                <circle class="ring-progress ring-inner" id="ring-inner" cx="130" cy="130" r="95" stroke-dasharray="597 597" />
+                            </svg>
+                            <div class="timer-center">
+                                <div class="timer-main" id="timer-main" aria-live="polite">60:00</div>
+                                <div class="timer-divider" aria-hidden="true"></div>
+                                <div class="timer-sub" id="timer-sub">
+                                    <span>Visual</span>
+                                    <span class="timer-sub-value" id="timer-sub-value">20:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timer-controls">
+                            <div class="btn-row">
+                                <button class="btn btn-secondary" id="btn-pause" aria-label="Pause timer">⏸ Pause</button>
+                                <button class="btn btn-primary" id="btn-restart" aria-label="Restart cycle">↻ Restart</button>
+                            </div>
+                            <div class="btn-row" id="snooze-row" style="display: none;">
+                                <button class="btn btn-snooze" id="btn-snooze" aria-label="Snooze for 5 minutes">💤 Snooze 5 min</button>
+                                <button class="btn btn-secondary" id="btn-log-manual" aria-label="Log break manually">📝 Log Break</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="timer-divider-vertical" aria-hidden="true"></div>
+
+                    <!-- Checklist -->
+                    <div>
+                        <h3 class="card-title" style="margin-bottom: 14px;">Break Checklist</h3>
+                        <div class="checklist" id="checklist" role="group" aria-label="Break activities">
+                            <div class="check-item" data-key="eyes" onclick="Wellness.toggleCheck('eyes')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('eyes')">
+                                <div class="check-circle" aria-hidden="true">👁️</div>
+                                <div class="check-content">
+                                    <div class="check-label">Visual Reset</div>
+                                    <div class="check-desc">Look 20ft away for 20 seconds</div>
+                                </div>
+                            </div>
+                            <div class="check-item" data-key="posture" onclick="Wellness.toggleCheck('posture')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('posture')">
+                                <div class="check-circle" aria-hidden="true">🧘</div>
+                                <div class="check-content">
+                                    <div class="check-label">Posture Check</div>
+                                    <div class="check-desc">Stand, stretch, adjust seating</div>
+                                </div>
+                            </div>
+                            <div class="check-item" data-key="hydration" onclick="Wellness.toggleCheck('hydration')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('hydration')">
+                                <div class="check-circle" aria-hidden="true">💧</div>
+                                <div class="check-content">
+                                    <div class="check-label">Hydration</div>
+                                    <div class="check-desc">Drink some water</div>
+                                </div>
+                            </div>
+                            <div class="check-item" data-key="mental" onclick="Wellness.toggleCheck('mental')" tabindex="0" role="checkbox" aria-checked="false" onkeypress="if(event.key==='Enter')Wellness.toggleCheck('mental')">
+                                <div class="check-circle" aria-hidden="true">🧠</div>
+                                <div class="check-content">
+                                    <div class="check-label">Mental Break</div>
+                                    <div class="check-desc">Deep breaths, clear your mind</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-row">
+                            <span class="completion-text" id="completion-text">0/4 complete</span>
+                            <button class="btn btn-secondary" onclick="Stretches.next()">Next Stretch →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Card -->
+            <section class="card" aria-labelledby="stats-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="stats-title">Your Progress</h2>
+                    <span class="card-badge">Stats</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-today">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value highlight" id="stat-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-week">0</div>
+                        <div class="stat-label">This Week</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">All Time</div>
+                    </div>
+                </div>
+                <div class="weekly-heatmap">
+                    <div class="heatmap-title">Last 4 Weeks</div>
+                    <div class="heatmap-grid" id="heatmap-grid"></div>
+                    <div class="heatmap-labels">
+                        <span class="heatmap-label">S</span>
+                        <span class="heatmap-label">M</span>
+                        <span class="heatmap-label">T</span>
+                        <span class="heatmap-label">W</span>
+                        <span class="heatmap-label">T</span>
+                        <span class="heatmap-label">F</span>
+                        <span class="heatmap-label">S</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hydration Card -->
+            <section class="card hydration-card" aria-labelledby="hydration-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="hydration-title">Hydration</h2>
+                    <span class="card-badge" id="hydration-badge">0/8</span>
+                </div>
+                <div class="hydration-display">
+                    <div class="water-glasses" role="group" aria-label="Water intake tracker">
+                        <div class="water-glass" data-glass="1" onclick="Hydration.toggle(1)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 1"></div>
+                        <div class="water-glass" data-glass="2" onclick="Hydration.toggle(2)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 2"></div>
+                        <div class="water-glass" data-glass="3" onclick="Hydration.toggle(3)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 3"></div>
+                        <div class="water-glass" data-glass="4" onclick="Hydration.toggle(4)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 4"></div>
+                        <div class="water-glass" data-glass="5" onclick="Hydration.toggle(5)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 5"></div>
+                        <div class="water-glass" data-glass="6" onclick="Hydration.toggle(6)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 6"></div>
+                        <div class="water-glass" data-glass="7" onclick="Hydration.toggle(7)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 7"></div>
+                        <div class="water-glass" data-glass="8" onclick="Hydration.toggle(8)" tabindex="0" role="checkbox" aria-checked="false" aria-label="Glass 8"></div>
+                    </div>
+                    <div class="hydration-count" id="hydration-count">0</div>
+                    <div class="hydration-goal">glasses today</div>
+                    <div class="hydration-timer" id="hydration-timer">Next reminder in 45:00</div>
+                </div>
+            </section>
+
+            <!-- Stretch Card -->
+            <section class="card stretch-card" aria-labelledby="stretch-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="stretch-title">Suggested Stretch</h2>
+                    <span class="card-badge" id="stretch-badge">Neck Roll</span>
+                </div>
+                <div class="stretch-display">
+                    <div class="stretch-illustration" id="stretch-icon">🧘</div>
+                    <div class="stretch-name" id="stretch-name">Neck Roll</div>
+                    <div class="stretch-instruction" id="stretch-instruction">Slowly roll your head in a circle, 5 times each direction. Keep shoulders relaxed.</div>
+                    <div class="stretch-duration" id="stretch-duration">30 seconds</div>
+                    <button class="btn btn-primary" onclick="StretchGuide.open()">Open Stretch Guide</button>
+                </div>
+            </section>
+
+            <!-- Motivation Card -->
+            <section class="card" aria-labelledby="motivation-title">
+                <div class="card-header">
+                    <h2 class="card-title" id="motivation-title">Daily Motivation</h2>
+                    <span class="card-badge">Inspire</span>
+                </div>
+                <div class="motivation">
+                    <div class="motivation-text" id="motivation-text">"Your body is your most precious tool."</div>
+                    <div class="motivation-author" id="motivation-author">— Your Wellness Loop</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Settings Overlay -->
+    <div class="settings-overlay" id="settings-overlay" role="dialog" aria-labelledby="settings-dialog-title" aria-modal="true">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 class="settings-title" id="settings-dialog-title">Settings</h2>
+                <button class="settings-close" onclick="Settings.close()" aria-label="Close settings">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Timer Intervals</h3>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Main Break Cycle</div>
+                        <div class="setting-desc">Time between wellness breaks</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('mainCycle', -5)" aria-label="Decrease main cycle">−</button>
+                            <span class="number-value" id="setting-main-cycle">60</span>
+                            <button class="number-btn" onclick="Settings.adjust('mainCycle', 5)" aria-label="Increase main cycle">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Visual Break (20-20-20)</div>
+                        <div class="setting-desc">Look away from screen reminder</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('visualCycle', -5)" aria-label="Decrease visual cycle">−</button>
+                            <span class="number-value" id="setting-visual-cycle">20</span>
+                            <button class="number-btn" onclick="Settings.adjust('visualCycle', 5)" aria-label="Increase visual cycle">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Hydration Reminder</div>
+                        <div class="setting-desc">Interval for water reminders</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('hydrationCycle', -5)" aria-label="Decrease hydration cycle">−</button>
+                            <span class="number-value" id="setting-hydration-cycle">45</span>
+                            <button class="number-btn" onclick="Settings.adjust('hydrationCycle', 5)" aria-label="Increase hydration cycle">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Daily Water Goal</div>
+                        <div class="setting-desc">Number of glasses per day</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('waterGoal', -1)" aria-label="Decrease water goal">−</button>
+                            <span class="number-value" id="setting-water-goal">8</span>
+                            <button class="number-btn" onclick="Settings.adjust('waterGoal', 1)" aria-label="Increase water goal">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Stretch Prep Time</div>
+                        <div class="setting-desc">Buffer time to get into position (seconds)</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="number-input">
+                            <button class="number-btn" onclick="Settings.adjust('stretchPrepTime', -1)" aria-label="Decrease prep time">−</button>
+                            <span class="number-value" id="setting-stretch-prep-time">5</span>
+                            <button class="number-btn" onclick="Settings.adjust('stretchPrepTime', 1)" aria-label="Increase prep time">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Notifications</h3>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Sound Effects</div>
+                        <div class="setting-desc">Play audio on alerts</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle" id="toggle-sound" onclick="Settings.toggle('sound')" tabindex="0" role="switch" aria-checked="true" aria-label="Toggle sound effects">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Browser Notifications</div>
+                        <div class="setting-desc">Show system notifications</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle" id="toggle-notifications" onclick="Settings.toggle('notifications')" tabindex="0" role="switch" aria-checked="true" aria-label="Toggle browser notifications">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-label">Hydration Reminders</div>
+                        <div class="setting-desc">Periodic water reminders</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="toggle active" id="toggle-hydration" onclick="Settings.toggle('hydrationReminders')" tabindex="0" role="switch" aria-checked="true" aria-label="Toggle hydration reminders">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">Data Management</h3>
+                <div class="data-actions">
+                    <button class="btn btn-secondary" onclick="Data.export()">📦 Export</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('import-input').click()">📥 Import</button>
+                    <button class="btn btn-secondary" onclick="Data.reset()">🗑️ Reset</button>
+                </div>
+                <input type="file" id="import-input" class="hidden-input" accept=".json" onchange="Data.import(this)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Breathing Exercise Overlay -->
+    <div class="settings-overlay" id="breathing-overlay" role="dialog" aria-labelledby="breathing-dialog-title" aria-modal="true">
+        <div class="settings-panel breathing-card">
+            <div class="settings-header">
+                <h2 class="settings-title" id="breathing-dialog-title">Breathing Exercise</h2>
+                <button class="settings-close" onclick="Breathing.close()" aria-label="Close breathing exercise">✕</button>
+            </div>
+
+            <div class="breathing-pattern-selector" role="radiogroup" aria-label="Breathing pattern selection">
+                <button class="breathing-pattern-btn active" data-pattern="relaxed" onclick="Breathing.setPattern('relaxed')" role="radio" aria-checked="true">4-4-4</button>
+                <button class="breathing-pattern-btn" data-pattern="calming" onclick="Breathing.setPattern('calming')" role="radio" aria-checked="false">4-7-8</button>
+                <button class="breathing-pattern-btn" data-pattern="box" onclick="Breathing.setPattern('box')" role="radio" aria-checked="false">Box</button>
+            </div>
+
+            <div class="breathing-instruction" id="breathing-instruction">
+                Click start to begin a calming breathing exercise
+            </div>
+            <div class="breathing-counter" id="breathing-counter" aria-live="polite" style="display: none;">4</div>
+            <div class="breathing-circle" id="breathing-circle" aria-live="polite">
+                Ready
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="btn-breathing-toggle" onclick="Breathing.toggle()">Start</button>
+                <button class="btn btn-secondary" onclick="Breathing.close()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stretch Guide Overlay -->
+    <div class="settings-overlay" id="stretch-overlay" role="dialog" aria-labelledby="stretch-dialog-title" aria-modal="true">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 class="settings-title" id="stretch-dialog-title">Stretch Guide</h2>
+                <button class="settings-close" onclick="StretchGuide.close()" aria-label="Close stretch guide">✕</button>
+            </div>
+
+            <div class="stretch-display">
+                <div class="stretch-illustration" id="guide-stretch-icon">🧘</div>
+                <div class="stretch-name" id="guide-stretch-name">Neck Roll</div>
+                <div class="stretch-instruction" id="guide-stretch-instruction">Slowly roll your head in a circle, 5 times each direction. Keep shoulders relaxed.</div>
+                <div class="stretch-phase-indicator" id="stretch-phase-indicator"></div>
+                <div class="stretch-duration" id="guide-stretch-timer">30</div>
+            </div>
+
+            <div class="btn-row" style="margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="StretchGuide.prev()">← Previous</button>
+                <button class="btn btn-primary" id="btn-stretch-timer" onclick="StretchGuide.toggleTimer()">Start Timer</button>
+                <button class="btn btn-secondary" onclick="StretchGuide.next()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" role="log" aria-live="polite"></div>
+
+    <script>
+/* === state.js === */
+// Constants
+const STORAGE_KEY = 'wellness_loop_data_v2';
+const OUTER_CIRCUMFERENCE = 2 * Math.PI * 110;
+const INNER_CIRCUMFERENCE = 2 * Math.PI * 95;
+
+// Default settings
+const DEFAULT_SETTINGS = {
+    mainCycle: 60,
+    visualCycle: 20,
+    hydrationCycle: 45,
+    waterGoal: 8,
+    sound: true,
+    notifications: true,
+    hydrationReminders: true,
+    activeProfile: 'custom',
+    stretchPrepTime: 5
+};
+
+// App State
+const State = {
+    settings: { ...DEFAULT_SETTINGS },
+    history: [],
+    hydrationHistory: [],
+    checks: { eyes: false, posture: false, hydration: false, mental: false },
+    mainRemaining: 60 * 60,
+    visualRemaining: 20 * 60,
+    hydrationRemaining: 45 * 60,
+    breakReady: false,
+    paused: false,
+    tickInterval: null,
+    currentStretchIndex: 0,
+    todayWaterCount: 0
+};
+
+
+/* === storage.js === */
+// Data Persistence
+
+function loadData() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const data = JSON.parse(saved);
+            State.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+            State.history = data.history || [];
+            State.hydrationHistory = data.hydrationHistory || [];
+            State.todayWaterCount = data.todayWaterCount || 0;
+        }
+    } catch (e) {
+        console.error('Failed to load data:', e);
+    }
+    State.mainRemaining = State.settings.mainCycle * 60;
+    State.visualRemaining = State.settings.visualCycle * 60;
+    State.hydrationRemaining = State.settings.hydrationCycle * 60;
+
+    // Update profile buttons
+    document.querySelectorAll('.profile-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.profile === State.settings.activeProfile);
+        btn.setAttribute('aria-selected', btn.dataset.profile === State.settings.activeProfile);
+    });
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            settings: State.settings,
+            history: State.history,
+            hydrationHistory: State.hydrationHistory,
+            todayWaterCount: State.todayWaterCount
+        }));
+    } catch (e) {
+        console.error('Failed to save data:', e);
+    }
+}
+
+function checkDayChange() {
+    const today = new Date().toISOString().split('T')[0];
+    const lastDate = localStorage.getItem('wellness_last_date');
+    if (lastDate !== today) {
+        State.todayWaterCount = 0;
+        localStorage.setItem('wellness_last_date', today);
+        renderHydration();
+    }
+}
+
+
+/* === timer.js === */
+// Timer Logic
+
+function startTimer() {
+    if (State.tickInterval) clearInterval(State.tickInterval);
+    State.tickInterval = setInterval(tick, 1000);
+}
+
+function tick() {
+    if (State.paused) return;
+
+    // Main cycle
+    if (!State.breakReady) {
+        State.mainRemaining = Math.max(0, State.mainRemaining - 1);
+    }
+
+    // Visual cycle
+    State.visualRemaining = Math.max(0, State.visualRemaining - 1);
+
+    // Hydration cycle
+    if (State.settings.hydrationReminders) {
+        State.hydrationRemaining = Math.max(0, State.hydrationRemaining - 1);
+    }
+
+    // Check visual alert
+    if (State.visualRemaining === 0) {
+        triggerVisualAlert();
+        State.visualRemaining = State.settings.visualCycle * 60;
+    }
+
+    // Check hydration alert
+    if (State.hydrationRemaining === 0 && State.settings.hydrationReminders) {
+        triggerHydrationAlert();
+        State.hydrationRemaining = State.settings.hydrationCycle * 60;
+    }
+
+    // Check main alert
+    if (State.mainRemaining === 0 && !State.breakReady) {
+        State.breakReady = true;
+        triggerMainAlert();
+    }
+
+    render();
+}
+
+function render() {
+    // Main timer display
+    const mainMins = Math.floor(State.mainRemaining / 60).toString().padStart(2, '0');
+    const mainSecs = (State.mainRemaining % 60).toString().padStart(2, '0');
+    document.getElementById('timer-main').textContent = `${mainMins}:${mainSecs}`;
+
+    // Visual timer display
+    const visMins = Math.floor(State.visualRemaining / 60).toString().padStart(2, '0');
+    const visSecs = (State.visualRemaining % 60).toString().padStart(2, '0');
+    document.getElementById('timer-sub-value').textContent = `${visMins}:${visSecs}`;
+
+    // Hydration timer display
+    const hydMins = Math.floor(State.hydrationRemaining / 60).toString().padStart(2, '0');
+    const hydSecs = (State.hydrationRemaining % 60).toString().padStart(2, '0');
+    document.getElementById('hydration-timer').textContent = `Next reminder in ${hydMins}:${hydSecs}`;
+
+    // Ring progress
+    const mainProgress = (State.mainRemaining / (State.settings.mainCycle * 60)) * OUTER_CIRCUMFERENCE;
+    const visProgress = (State.visualRemaining / (State.settings.visualCycle * 60)) * INNER_CIRCUMFERENCE;
+
+    document.getElementById('ring-outer').style.strokeDasharray = `${mainProgress} ${OUTER_CIRCUMFERENCE}`;
+    document.getElementById('ring-inner').style.strokeDasharray = `${visProgress} ${INNER_CIRCUMFERENCE}`;
+
+    // Urgency states
+    const mainUrgent = State.mainRemaining < 5 * 60;
+    const visUrgent = State.visualRemaining < 2 * 60;
+
+    const ringOuter = document.getElementById('ring-outer');
+    ringOuter.classList.toggle('urgent', (mainUrgent || State.breakReady) && !State.paused);
+    ringOuter.classList.toggle('paused', State.paused);
+    document.getElementById('ring-inner').classList.toggle('approaching', visUrgent);
+    document.getElementById('timer-sub').classList.toggle('approaching', visUrgent);
+
+    // Status indicators
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    const badge = document.getElementById('timer-badge');
+    const card = document.getElementById('timer-card');
+    const snoozeRow = document.getElementById('snooze-row');
+    const pauseBtn = document.getElementById('btn-pause');
+
+    // Update pause button
+    pauseBtn.innerHTML = State.paused ? '▶ Resume' : '⏸ Pause';
+    pauseBtn.setAttribute('aria-label', State.paused ? 'Resume timer' : 'Pause timer');
+
+    if (State.paused) {
+        statusDot.classList.add('paused');
+        statusDot.classList.remove('warning', 'alert');
+        statusText.textContent = 'Paused';
+        badge.textContent = 'Paused';
+        badge.classList.add('paused');
+        badge.classList.remove('warning');
+        card.classList.remove('alert-state');
+        snoozeRow.style.display = 'none';
+    } else if (State.breakReady) {
+        statusDot.classList.add('alert');
+        statusDot.classList.remove('warning', 'paused');
+        statusText.textContent = 'Break Required';
+        badge.textContent = 'Break Time!';
+        badge.classList.add('warning');
+        badge.classList.remove('paused');
+        card.classList.add('alert-state');
+        snoozeRow.style.display = 'flex';
+    } else if (mainUrgent) {
+        statusDot.classList.add('warning');
+        statusDot.classList.remove('alert', 'paused');
+        statusText.textContent = 'Almost There';
+        badge.textContent = 'Approaching';
+        badge.classList.add('warning');
+        badge.classList.remove('paused');
+        card.classList.remove('alert-state');
+        snoozeRow.style.display = 'none';
+    } else {
+        statusDot.classList.remove('warning', 'alert', 'paused');
+        statusText.textContent = 'Running';
+        badge.textContent = 'Active';
+        badge.classList.remove('warning', 'paused');
+        card.classList.remove('alert-state');
+        snoozeRow.style.display = 'none';
+    }
+}
+
+function triggerMainAlert() {
+    Toast.show('🧘 Time for a wellness break!', 'Complete your break checklist', 'warning');
+    Audio.playBreakChime();
+    showNotification('Wellness Break', 'Time to stand, stretch, and rest your eyes!');
+    flashTitle();
+}
+
+function triggerVisualAlert() {
+    Toast.show('👁️ Eye Break', '20-20-20: Look 20ft away for 20 seconds', 'info');
+    Audio.playTick();
+}
+
+function triggerHydrationAlert() {
+    Toast.show('💧 Hydration Reminder', 'Time to drink some water!', 'info');
+    Audio.playTick();
+    showNotification('Stay Hydrated', 'Time to drink a glass of water!');
+}
+
+
+/* === audio.js === */
+// Audio System
+const Audio = {
+    ctx: null,
+
+    init() {
+        if (!this.ctx) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    },
+
+    playClick() {
+        if (!State.settings.sound) return;
+        this.init();
+        this.playTone(800, 0.05, 'sine', 0.1);
+    },
+
+    playTick() {
+        if (!State.settings.sound) return;
+        this.init();
+        this.playTone(600, 0.08, 'sine', 0.15);
+        setTimeout(() => this.playTone(600, 0.08, 'sine', 0.15), 150);
+    },
+
+    playBreakChime() {
+        if (!State.settings.sound) return;
+        this.init();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+            setTimeout(() => this.playTone(freq, 0.3, 'sine', 0.15), i * 150);
+        });
+    },
+
+    playCelebration() {
+        if (!State.settings.sound) return;
+        this.init();
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((freq, i) => {
+            setTimeout(() => this.playTone(freq, 0.25, 'sine', 0.12), i * 80);
+        });
+    },
+
+    playTone(freq, duration, type, volume) {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        gain.gain.setValueAtTime(0, this.ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(volume, this.ctx.currentTime + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration + 0.1);
+    }
+};
+
+
+/* === notifications.js === */
+// Toast Notifications
+const Toast = {
+    show(title, message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <div class="toast-title">${title}</div>
+            <div class="toast-message">${message}</div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 4000);
+    }
+};
+
+// Browser Notifications
+function requestNotificationPermission() {
+    if ('Notification' in window && Notification.permission === 'default' && State.settings.notifications) {
+        Notification.requestPermission();
+    }
+}
+
+function showNotification(title, body) {
+    if (!State.settings.notifications) return;
+    if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, {
+            body,
+            icon: '🌿',
+            requireInteraction: true
+        });
+    }
+}
+
+// Title Flash
+let titleFlashInterval = null;
+function flashTitle() {
+    const original = document.title;
+    let flash = true;
+
+    if (titleFlashInterval) clearInterval(titleFlashInterval);
+
+    titleFlashInterval = setInterval(() => {
+        if (!State.breakReady) {
+            clearInterval(titleFlashInterval);
+            document.title = original;
+            return;
+        }
+        document.title = flash ? '⚠️ BREAK TIME!' : original;
+        flash = !flash;
+    }, 1000);
+}
+
+// Daily Quote
+function setQuote() {
+    const quote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    document.getElementById('motivation-text').textContent = `"${quote.text}"`;
+    document.getElementById('motivation-author').textContent = `— ${quote.author}`;
+}
+
+
+/* === wellness.js === */
+// Wellness Actions
+const Wellness = {
+    toggleCheck(key) {
+        State.checks[key] = !State.checks[key];
+        const item = document.querySelector(`.check-item[data-key="${key}"]`);
+        item.classList.toggle('checked', State.checks[key]);
+        item.setAttribute('aria-checked', State.checks[key]);
+
+        if (State.checks[key]) {
+            Audio.playClick();
+            item.querySelector('.check-circle').textContent = '✓';
+        } else {
+            item.querySelector('.check-circle').textContent = this.getIcon(key);
+        }
+
+        this.updateCompletion();
+    },
+
+    getIcon(key) {
+        const icons = { eyes: '👁️', posture: '🧘', hydration: '💧', mental: '🧠' };
+        return icons[key];
+    },
+
+    updateCompletion() {
+        const total = 4;
+        const done = Object.values(State.checks).filter(Boolean).length;
+        const text = document.getElementById('completion-text');
+        text.textContent = `${done}/${total} complete`;
+        text.classList.toggle('complete', done === total);
+
+        if (done === total) {
+            this.celebrate();
+        }
+    },
+
+    celebrate() {
+        State.history.push({
+            timestamp: new Date().toISOString(),
+            date: new Date().toISOString().split('T')[0]
+        });
+        saveData();
+
+        const card = document.getElementById('timer-card');
+        card.classList.remove('alert-state');
+        card.classList.add('celebrating');
+        setTimeout(() => card.classList.remove('celebrating'), 1000);
+
+        Audio.playCelebration();
+        Toast.show('🎉 Wellness Complete!', 'Great job taking care of yourself', 'success');
+
+        setTimeout(() => this.resetCycle(false), 1500);
+
+        renderStats();
+        renderHeatmap();
+    },
+
+    resetCycle(manual = false) {
+        State.mainRemaining = State.settings.mainCycle * 60;
+        State.visualRemaining = State.settings.visualCycle * 60;
+        State.breakReady = false;
+        State.checks = { eyes: false, posture: false, hydration: false, mental: false };
+
+        document.querySelectorAll('.check-item').forEach(item => {
+            item.classList.remove('checked');
+            item.setAttribute('aria-checked', 'false');
+            const key = item.dataset.key;
+            item.querySelector('.check-circle').textContent = this.getIcon(key);
+        });
+
+        document.getElementById('completion-text').textContent = '0/4 complete';
+        document.getElementById('completion-text').classList.remove('complete');
+        document.getElementById('timer-card').classList.remove('alert-state');
+        document.title = 'Wellness Loop | Health Reminder Dashboard';
+
+        if (manual) {
+            Toast.show('🔄 Cycle Restarted', 'Timer has been reset', 'info');
+            Audio.playClick();
+        }
+
+        render();
+    },
+
+    togglePause() {
+        State.paused = !State.paused;
+        if (State.paused) {
+            Toast.show('⏸ Timer Paused', 'Take your time', 'info');
+        } else {
+            Toast.show('▶ Timer Resumed', 'Back to work!', 'info');
+        }
+        Audio.playClick();
+        render();
+    },
+
+    snooze() {
+        State.mainRemaining = 5 * 60; // 5 minutes
+        State.breakReady = false;
+        document.getElementById('timer-card').classList.remove('alert-state');
+        document.title = 'Wellness Loop | Health Reminder Dashboard';
+        Toast.show('💤 Snoozed', '5 more minutes of focus time', 'info');
+        Audio.playClick();
+        render();
+    },
+
+    logManual() {
+        State.history.push({
+            timestamp: new Date().toISOString(),
+            date: new Date().toISOString().split('T')[0],
+            manual: true
+        });
+        saveData();
+        Toast.show('📝 Break Logged', 'Manual break recorded', 'success');
+        Audio.playClick();
+        this.resetCycle(false);
+        renderStats();
+        renderHeatmap();
+    }
+};
+
+
+/* === hydration.js === */
+// Hydration Tracker
+const Hydration = {
+    toggle(glassNum) {
+        const glasses = document.querySelectorAll('.water-glass');
+        const glass = document.querySelector(`.water-glass[data-glass="${glassNum}"]`);
+        
+        if (glass.classList.contains('filled')) {
+            // Unfill this and all glasses after it
+            for (let i = glassNum; i <= State.settings.waterGoal; i++) {
+                const g = document.querySelector(`.water-glass[data-glass="${i}"]`);
+                if (g) {
+                    g.classList.remove('filled');
+                    g.setAttribute('aria-checked', 'false');
+                }
+            }
+            State.todayWaterCount = glassNum - 1;
+        } else {
+            // Fill this and all glasses before it
+            for (let i = 1; i <= glassNum; i++) {
+                const g = document.querySelector(`.water-glass[data-glass="${i}"]`);
+                if (g) {
+                    g.classList.add('filled');
+                    g.setAttribute('aria-checked', 'true');
+                }
+            }
+            State.todayWaterCount = glassNum;
+        }
+
+        // Reset hydration timer when logging water
+        State.hydrationRemaining = State.settings.hydrationCycle * 60;
+
+        saveData();
+        this.render();
+        Audio.playClick();
+
+        if (State.todayWaterCount >= State.settings.waterGoal) {
+            Toast.show('💧 Hydration Goal Met!', 'Great job staying hydrated today!', 'success');
+            Audio.playCelebration();
+        }
+    },
+
+    render() {
+        document.getElementById('hydration-count').textContent = State.todayWaterCount;
+        document.getElementById('hydration-badge').textContent = `${State.todayWaterCount}/${State.settings.waterGoal}`;
+
+        // Update glasses display
+        for (let i = 1; i <= 8; i++) {
+            const glass = document.querySelector(`.water-glass[data-glass="${i}"]`);
+            if (glass) {
+                if (i <= State.settings.waterGoal) {
+                    glass.style.display = 'block';
+                    glass.classList.toggle('filled', i <= State.todayWaterCount);
+                    glass.setAttribute('aria-checked', i <= State.todayWaterCount);
+                } else {
+                    glass.style.display = 'none';
+                }
+            }
+        }
+    }
+};
+
+function renderHydration() {
+    Hydration.render();
+}
+
+
+/* === stretches.js === */
+// Stretch Suggestions (Card)
+const Stretches = {
+    next() {
+        State.currentStretchIndex = (State.currentStretchIndex + 1) % STRETCHES.length;
+        this.render();
+        Audio.playClick();
+    },
+
+    render() {
+        const stretch = STRETCHES[State.currentStretchIndex];
+        document.getElementById('stretch-icon').textContent = stretch.icon;
+        document.getElementById('stretch-name').textContent = stretch.name;
+        document.getElementById('stretch-instruction').textContent = stretch.instruction;
+        document.getElementById('stretch-duration').textContent = `${stretch.duration} seconds`;
+        document.getElementById('stretch-badge').textContent = stretch.name;
+    }
+};
+
+function renderStretch() {
+    Stretches.render();
+}
+
+// Stretch Guide Overlay
+const StretchGuide = {
+    index: 0,
+    timerActive: false,
+    timerInterval: null,
+    timerValue: 0,
+    prepPhase: false,
+    prepTime: 5,
+
+    open() {
+        document.getElementById('stretch-overlay').classList.add('active');
+        this.render();
+    },
+
+    close() {
+        document.getElementById('stretch-overlay').classList.remove('active');
+        this.stopTimer();
+    },
+
+    prev() {
+        this.index = (this.index - 1 + STRETCHES.length) % STRETCHES.length;
+        this.stopTimer();
+        this.render();
+        Audio.playClick();
+    },
+
+    next() {
+        this.index = (this.index + 1) % STRETCHES.length;
+        this.stopTimer();
+        this.render();
+        Audio.playClick();
+    },
+
+    render() {
+        const stretch = STRETCHES[this.index];
+        document.getElementById('guide-stretch-icon').textContent = stretch.icon;
+        document.getElementById('guide-stretch-name').textContent = stretch.name;
+        document.getElementById('guide-stretch-instruction').textContent = stretch.instruction;
+        document.getElementById('guide-stretch-timer').textContent = stretch.duration;
+        this.timerValue = stretch.duration;
+        this.prepPhase = false;
+
+        // Clear phase indicator
+        const phaseEl = document.getElementById('stretch-phase-indicator');
+        if (phaseEl) phaseEl.textContent = '';
+    },
+
+    toggleTimer() {
+        if (this.timerActive) {
+            this.stopTimer();
+        } else {
+            this.startTimer();
+        }
+    },
+
+    startTimer() {
+        this.timerActive = true;
+        this.prepPhase = true;
+        this.prepTime = State.settings.stretchPrepTime || 5;
+        this.timerValue = this.prepTime;
+
+        document.getElementById('btn-stretch-timer').textContent = 'Stop';
+
+        // Update phase indicator
+        const phaseEl = document.getElementById('stretch-phase-indicator');
+        if (phaseEl) {
+            phaseEl.textContent = 'Get Ready...';
+            phaseEl.className = 'stretch-phase-indicator prep';
+        }
+
+        // Add prep class to timer
+        const timerEl = document.getElementById('guide-stretch-timer');
+        if (timerEl) timerEl.classList.add('prep-phase');
+
+        Audio.playClick(); // Initial beep
+
+        this.timerInterval = setInterval(() => {
+            this.timerValue--;
+            document.getElementById('guide-stretch-timer').textContent = this.timerValue;
+
+            if (this.prepPhase && this.timerValue <= 0) {
+                // Transition from prep to stretch phase
+                this.prepPhase = false;
+                const stretch = STRETCHES[this.index];
+                this.timerValue = stretch.duration;
+
+                // Update phase indicator
+                if (phaseEl) {
+                    phaseEl.textContent = 'Hold Stretch';
+                    phaseEl.className = 'stretch-phase-indicator active';
+                }
+
+                // Remove prep class, add active class
+                if (timerEl) {
+                    timerEl.classList.remove('prep-phase');
+                    timerEl.classList.add('active-phase');
+                }
+
+                Audio.playCelebration(); // Transition sound
+
+            } else if (!this.prepPhase && this.timerValue <= 0) {
+                // Stretch complete
+                this.stopTimer();
+                Audio.playCelebration();
+                Toast.show('✅ Stretch Complete!', 'Great job!', 'success');
+                setTimeout(() => this.next(), 1000);
+            }
+        }, 1000);
+    },
+
+    stopTimer() {
+        this.timerActive = false;
+        this.prepPhase = false;
+        if (this.timerInterval) clearInterval(this.timerInterval);
+        document.getElementById('btn-stretch-timer').textContent = 'Start Timer';
+
+        const stretch = STRETCHES[this.index];
+        this.timerValue = stretch.duration;
+        document.getElementById('guide-stretch-timer').textContent = stretch.duration;
+
+        // Clear phase indicator and classes
+        const phaseEl = document.getElementById('stretch-phase-indicator');
+        if (phaseEl) phaseEl.textContent = '';
+
+        const timerEl = document.getElementById('guide-stretch-timer');
+        if (timerEl) {
+            timerEl.classList.remove('prep-phase', 'active-phase');
+        }
+    }
+};
+
+
+/* === breathing.js === */
+// Breathing Exercise
+const Breathing = {
+    active: false,
+    phase: 'ready',
+    pattern: 'relaxed',
+    interval: null,
+    counter: 0,
+
+    open() {
+        document.getElementById('breathing-overlay').classList.add('active');
+    },
+
+    close() {
+        document.getElementById('breathing-overlay').classList.remove('active');
+        this.stop();
+    },
+
+    setPattern(patternKey) {
+        this.pattern = patternKey;
+        document.querySelectorAll('.breathing-pattern-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.pattern === patternKey);
+            btn.setAttribute('aria-checked', btn.dataset.pattern === patternKey);
+        });
+        if (this.active) {
+            this.stop();
+        }
+        Audio.playClick();
+    },
+
+    toggle() {
+        if (this.active) {
+            this.stop();
+        } else {
+            this.start();
+        }
+    },
+
+    start() {
+        this.active = true;
+        document.getElementById('btn-breathing-toggle').textContent = 'Stop';
+        document.getElementById('breathing-counter').style.display = 'block';
+        this.runCycle();
+    },
+
+    stop() {
+        this.active = false;
+        if (this.interval) clearTimeout(this.interval);
+        document.getElementById('btn-breathing-toggle').textContent = 'Start';
+        document.getElementById('breathing-circle').textContent = 'Ready';
+        document.getElementById('breathing-circle').classList.remove('inhale', 'exhale');
+        document.getElementById('breathing-instruction').textContent = 'Click start to begin a calming breathing exercise';
+        document.getElementById('breathing-counter').style.display = 'none';
+    },
+
+    runCycle() {
+        if (!this.active) return;
+
+        const p = BREATHING_PATTERNS[this.pattern];
+        const circle = document.getElementById('breathing-circle');
+        const instruction = document.getElementById('breathing-instruction');
+        const counter = document.getElementById('breathing-counter');
+
+        // Inhale phase
+        circle.classList.add('inhale');
+        circle.classList.remove('exhale');
+        circle.textContent = 'Inhale';
+        instruction.textContent = 'Breathe in slowly through your nose...';
+        this.runCounter(p.inhale, counter, () => {
+            if (!this.active) return;
+
+            // Hold phase
+            if (p.hold > 0) {
+                circle.textContent = 'Hold';
+                instruction.textContent = 'Hold your breath gently...';
+                this.runCounter(p.hold, counter, () => {
+                    if (!this.active) return;
+                    this.exhalePhase(p, circle, instruction, counter);
+                });
+            } else {
+                this.exhalePhase(p, circle, instruction, counter);
+            }
+        });
+    },
+
+    exhalePhase(p, circle, instruction, counter) {
+        circle.classList.remove('inhale');
+        circle.classList.add('exhale');
+        circle.textContent = 'Exhale';
+        instruction.textContent = 'Slowly release through your mouth...';
+        this.runCounter(p.exhale, counter, () => {
+            if (!this.active) return;
+
+            // Hold after exhale (box breathing)
+            if (p.holdAfter > 0) {
+                circle.textContent = 'Hold';
+                instruction.textContent = 'Hold empty...';
+                this.runCounter(p.holdAfter, counter, () => {
+                    this.runCycle();
+                });
+            } else {
+                this.runCycle();
+            }
+        });
+    },
+
+    runCounter(seconds, counterEl, callback) {
+        this.counter = seconds;
+        counterEl.textContent = this.counter;
+
+        const tick = () => {
+            if (!this.active) return;
+            this.counter--;
+            if (this.counter > 0) {
+                counterEl.textContent = this.counter;
+                this.interval = setTimeout(tick, 1000);
+            } else {
+                callback();
+            }
+        };
+
+        this.interval = setTimeout(tick, 1000);
+    }
+};
+
+
+/* === profiles.js === */
+// Profile Selection
+const Profiles = {
+    select(profileKey) {
+        const profile = PROFILES[profileKey];
+        State.settings.activeProfile = profileKey;
+
+        if (profileKey !== 'custom') {
+            State.settings.mainCycle = profile.mainCycle;
+            State.settings.visualCycle = profile.visualCycle;
+            State.settings.hydrationCycle = profile.hydrationCycle;
+        }
+
+        document.querySelectorAll('.profile-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.profile === profileKey);
+            btn.setAttribute('aria-selected', btn.dataset.profile === profileKey);
+        });
+
+        saveData();
+        Wellness.resetCycle(false);
+        renderSettings();
+        Toast.show('👤 Profile Changed', `Switched to ${profile.name} mode`, 'info');
+        Audio.playClick();
+    }
+};
+
+
+/* === settings.js === */
+// Settings Panel
+const Settings = {
+    open() {
+        document.getElementById('settings-overlay').classList.add('active');
+    },
+
+    close() {
+        document.getElementById('settings-overlay').classList.remove('active');
+    },
+
+    toggle(key) {
+        State.settings[key] = !State.settings[key];
+        this.renderToggles();
+        saveData();
+
+        if (key === 'notifications' && State.settings.notifications) {
+            requestNotificationPermission();
+        }
+    },
+
+    adjust(key, delta) {
+        const limits = {
+            mainCycle: { min: 5, max: 120 },
+            visualCycle: { min: 5, max: 60 },
+            hydrationCycle: { min: 15, max: 120 },
+            waterGoal: { min: 4, max: 12 },
+            stretchPrepTime: { min: 3, max: 15 }
+        };
+
+        const limit = limits[key];
+        State.settings[key] = Math.max(limit.min, Math.min(limit.max, State.settings[key] + delta));
+
+        const elementIds = {
+            mainCycle: 'setting-main-cycle',
+            visualCycle: 'setting-visual-cycle',
+            hydrationCycle: 'setting-hydration-cycle',
+            waterGoal: 'setting-water-goal',
+            stretchPrepTime: 'setting-stretch-prep-time'
+        };
+
+        document.getElementById(elementIds[key]).textContent = State.settings[key];
+
+        // Mark as custom profile when manually adjusting
+        if (['mainCycle', 'visualCycle', 'hydrationCycle'].includes(key)) {
+            State.settings.activeProfile = 'custom';
+            document.querySelectorAll('.profile-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.profile === 'custom');
+                btn.setAttribute('aria-selected', btn.dataset.profile === 'custom');
+            });
+        }
+
+        saveData();
+
+        if (key === 'waterGoal') {
+            renderHydration();
+        } else {
+            Wellness.resetCycle(false);
+        }
+    },
+
+    renderToggles() {
+        const toggles = {
+            'toggle-sound': 'sound',
+            'toggle-notifications': 'notifications',
+            'toggle-hydration': 'hydrationReminders'
+        };
+
+        Object.entries(toggles).forEach(([id, key]) => {
+            const toggle = document.getElementById(id);
+            toggle.classList.toggle('active', State.settings[key]);
+            toggle.setAttribute('aria-checked', State.settings[key]);
+        });
+    }
+};
+
+function renderSettings() {
+    document.getElementById('setting-main-cycle').textContent = State.settings.mainCycle;
+    document.getElementById('setting-visual-cycle').textContent = State.settings.visualCycle;
+    document.getElementById('setting-hydration-cycle').textContent = State.settings.hydrationCycle;
+    document.getElementById('setting-water-goal').textContent = State.settings.waterGoal;
+    document.getElementById('setting-stretch-prep-time').textContent = State.settings.stretchPrepTime;
+    Settings.renderToggles();
+}
+
+
+/* === data.js === */
+// Data Export/Import/Reset
+const Data = {
+    export() {
+        const blob = new Blob([JSON.stringify({
+            settings: State.settings,
+            history: State.history,
+            hydrationHistory: State.hydrationHistory,
+            todayWaterCount: State.todayWaterCount
+        }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `wellness_loop_backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        Toast.show('📦 Exported', 'Your data has been downloaded', 'success');
+    },
+
+    import(input) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const data = JSON.parse(reader.result);
+                State.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+                State.history = data.history || [];
+                State.hydrationHistory = data.hydrationHistory || [];
+                State.todayWaterCount = data.todayWaterCount || 0;
+                saveData();
+                renderSettings();
+                renderStats();
+                renderHeatmap();
+                renderHydration();
+                Wellness.resetCycle(false);
+                Toast.show('📥 Imported', 'Your data has been restored', 'success');
+            } catch (e) {
+                Toast.show('❌ Error', 'Failed to import data', 'warning');
+            }
+        };
+        reader.readAsText(file);
+        input.value = '';
+    },
+
+    reset() {
+        if (!confirm('Are you sure you want to reset all data? This cannot be undone.')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        State.settings = { ...DEFAULT_SETTINGS };
+        State.history = [];
+        State.hydrationHistory = [];
+        State.todayWaterCount = 0;
+        renderSettings();
+        renderStats();
+        renderHeatmap();
+        renderHydration();
+        Wellness.resetCycle(false);
+        Toast.show('🔄 Reset', 'All data has been cleared', 'info');
+    }
+};
+
+// Stats & Heatmap Rendering
+function renderStats() {
+    const now = new Date();
+    const today = now.toISOString().split('T')[0];
+    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+    const todayCount = State.history.filter(h => h.date === today).length;
+    const weekCount = State.history.filter(h => new Date(h.timestamp) >= weekAgo).length;
+    const totalCount = State.history.length;
+
+    // Calculate streak
+    let streak = 0;
+    let checkDate = new Date(today);
+    while (true) {
+        const dateStr = checkDate.toISOString().split('T')[0];
+        if (State.history.some(h => h.date === dateStr)) {
+            streak++;
+            checkDate.setDate(checkDate.getDate() - 1);
+        } else {
+            break;
+        }
+    }
+
+    document.getElementById('stat-today').textContent = todayCount;
+    document.getElementById('stat-week').textContent = weekCount;
+    document.getElementById('stat-streak').textContent = streak;
+    document.getElementById('stat-total').textContent = totalCount;
+}
+
+function renderHeatmap() {
+    const container = document.getElementById('heatmap-grid');
+    container.innerHTML = '';
+
+    const today = new Date();
+    const todayStr = today.toISOString().split('T')[0];
+
+    // Get start of 4 weeks ago (start from Sunday)
+    const startDate = new Date(today);
+    startDate.setDate(startDate.getDate() - 27 - startDate.getDay());
+
+    for (let i = 0; i < 28; i++) {
+        const date = new Date(startDate);
+        date.setDate(date.getDate() + i);
+        const dateStr = date.toISOString().split('T')[0];
+        const count = State.history.filter(h => h.date === dateStr).length;
+        const isToday = dateStr === todayStr;
+
+        const cell = document.createElement('div');
+        cell.className = 'heatmap-cell';
+
+        if (count >= 4) cell.classList.add('level-4');
+        else if (count >= 3) cell.classList.add('level-3');
+        else if (count >= 2) cell.classList.add('level-2');
+        else if (count >= 1) cell.classList.add('level-1');
+
+        if (isToday) cell.classList.add('today');
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.textContent = `${dateStr}: ${count} breaks`;
+        cell.appendChild(tooltip);
+
+        container.appendChild(cell);
+    }
+}
+
+function renderTimeline() {
+    // Legacy - now using heatmap
+}
+
+
+/* === events.js === */
+// Event Listeners and Keyboard Shortcuts
+
+function setupEventListeners() {
+    // Header buttons
+    document.getElementById('btn-settings').addEventListener('click', Settings.open);
+    document.getElementById('btn-breathing').addEventListener('click', Breathing.open);
+    document.getElementById('btn-stretch').addEventListener('click', StretchGuide.open);
+    
+    // Timer controls
+    document.getElementById('btn-restart').addEventListener('click', () => Wellness.resetCycle(true));
+    document.getElementById('btn-pause').addEventListener('click', () => Wellness.togglePause());
+    document.getElementById('btn-snooze').addEventListener('click', () => Wellness.snooze());
+    document.getElementById('btn-log-manual').addEventListener('click', () => Wellness.logManual());
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            Settings.close();
+            Breathing.close();
+            StretchGuide.close();
+        }
+        // Space to pause/resume when not in overlay
+        if (e.key === ' ' && !document.querySelector('.settings-overlay.active')) {
+            e.preventDefault();
+            Wellness.togglePause();
+        }
+    });
+
+    // Close overlays on backdrop click
+    document.getElementById('settings-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'settings-overlay') Settings.close();
+    });
+    document.getElementById('breathing-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'breathing-overlay') Breathing.close();
+    });
+    document.getElementById('stretch-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'stretch-overlay') StretchGuide.close();
+    });
+
+    // Handle toggle keyboard interaction
+    document.querySelectorAll('.toggle').forEach(toggle => {
+        toggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle.click();
+            }
+        });
+    });
+
+    // Handle water glass keyboard interaction
+    document.querySelectorAll('.water-glass').forEach(glass => {
+        glass.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                glass.click();
+            }
+        });
+    });
+}
+
+
+/* === main.js === */
+// App Initialization
+
+function init() {
+    loadData();
+    renderTimeline();
+    renderHeatmap();
+    renderStats();
+    renderSettings();
+    renderHydration();
+    renderStretch();
+    setQuote();
+    startTimer();
+    requestNotificationPermission();
+    setupEventListeners();
+
+    // Check for day change (reset hydration)
+    checkDayChange();
+    setInterval(checkDayChange, 60000);
+}
+
+// Start App
+document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
